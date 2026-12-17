@@ -1,0 +1,480 @@
+
+/* ===== Основные цвета и настройки ===== */
+
+:root {
+    --bg: #f4f7f5;
+    --card: #ffffff;
+    --ink: #10211c;
+    --muted: #5f7069;
+    --line: #dde5e0;
+
+    --accent: #0f8a6a;
+    --accent-soft: #e3f4ee;
+
+    --down: #c2410c;
+    --down-soft: #fdece3;
+
+    --radius: 22px;
+}
+
+
+/* ===== Общие настройки страницы ===== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+body {
+    font-family: 'Manrope', system-ui, sans-serif;
+    background: linear-gradient(180deg, #e9f3ef, var(--bg) 380px);
+    color: var(--ink);
+    min-height: 100vh;
+}
+
+
+/* ===== Основной контейнер ===== */
+
+.page {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 56px 20px 64px;
+}
+
+
+/* ===== Заголовок ===== */
+
+.hero {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.hero h1 {
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+}
+
+.hero h1 span {
+    color: var(--accent);
+}
+
+.hero p {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 1.1rem;
+}
+
+
+/* ===== Расположение карточек ===== */
+
+.layout {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+
+/* ===== Общий дизайн карточек ===== */
+
+.card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: 0 10px 40px rgba(16, 33, 28, 0.08);
+    overflow: hidden;
+}
+
+
+/* ===== Статус загрузки курсов ===== */
+
+.status {
+    background: var(--accent-soft);
+    padding: 12px 24px;
+    font-size: 0.88rem;
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.status.error {
+    background: var(--down-soft);
+    color: var(--down);
+}
+
+
+/* ===== Карточка конвертера ===== */
+
+.converter {
+    padding-bottom: 24px;
+}
+
+.converter > :not(.status) {
+    margin-inline: 28px;
+}
+
+
+/* ===== Подписи полей ===== */
+
+.field-label {
+    display: block;
+    margin: 24px 0 8px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+
+/* ===== Поля суммы и валюты ===== */
+
+.row {
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    gap: 14px;
+}
+
+.amount-box,
+.select-box {
+    background: #f7faf8;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    height: 76px;
+
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.amount-box:focus-within,
+.select-box:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+
+/* ===== Поле ввода и результат ===== */
+
+.amount-box input,
+.amount-box output {
+    width: 100%;
+    border: 0;
+    background: none;
+
+    font: 800 1.9rem 'Manrope', sans-serif;
+    color: var(--ink);
+
+    outline: none;
+    min-width: 0;
+}
+
+.amount-box.result {
+    background: var(--accent-soft);
+    border-color: transparent;
+}
+
+.amount-box.result output {
+    color: var(--accent);
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+/* ===== Выбор валюты и флаг ===== */
+
+.select-box {
+    gap: 12px;
+    padding: 0 14px;
+}
+
+.select-box img {
+    border-radius: 50%;
+    object-fit: cover;
+    flex: none;
+    background: var(--line);
+}
+
+.select-box select {
+    flex: 1;
+    min-width: 0;
+
+    border: 0;
+    background: none;
+
+    font: 700 1rem 'Manrope', sans-serif;
+    color: var(--ink);
+
+    outline: none;
+    cursor: pointer;
+}
+
+
+/* ===== Кнопка обмена валют ===== */
+
+.swap-line {
+    position: relative;
+    height: 1px;
+    background: var(--line);
+    margin-top: 22px;
+    margin-bottom: 0;
+}
+
+.swap {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 44px;
+    height: 44px;
+
+    border-radius: 50%;
+    border: 0;
+
+    background: var(--accent);
+    color: #ffffff;
+
+    font-size: 1.25rem;
+    cursor: pointer;
+
+    box-shadow: 0 6px 16px rgba(15, 138, 106, 0.35);
+    transition: transform 0.35s;
+}
+
+.swap:hover {
+    transform: translate(-50%, -50%) rotate(180deg);
+}
+
+.swap:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 2px;
+}
+
+.swap-line + .field-label {
+    margin-top: 30px;
+}
+
+
+/* ===== Быстрое добавление суммы ===== */
+
+.quick {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 12px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.quick span {
+    font-weight: 700;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.quick div {
+    display: flex;
+    gap: 8px;
+}
+
+.quick button {
+    border: 1px solid var(--line);
+    background: #ffffff;
+
+    border-radius: 10px;
+    padding: 10px 16px;
+
+    font: 700 0.9rem 'Manrope', sans-serif;
+    cursor: pointer;
+    color: var(--ink);
+}
+
+.quick button:hover {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+}
+
+
+/* ===== Информация о курсе ===== */
+
+.rate-box {
+    margin-top: 24px;
+
+    background: #f7faf8;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+
+    padding: 18px 20px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.rate-box strong {
+    display: block;
+    font-size: 1.15rem;
+}
+
+.rate-box small {
+    color: var(--muted);
+}
+
+
+/* ===== Значок курса ===== */
+
+.badge {
+    font-size: 0.8rem;
+    font-weight: 700;
+
+    color: var(--accent);
+    background: var(--accent-soft);
+
+    padding: 6px 12px;
+    border-radius: 99px;
+    white-space: nowrap;
+}
+
+
+/* ===== Карточка графика ===== */
+
+.trend {
+    padding: 28px;
+}
+
+.trend-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.trend small {
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.trend h2 {
+    font-size: 1.7rem;
+    letter-spacing: -0.02em;
+    margin-top: 4px;
+}
+
+
+/* ===== Изменение курса ===== */
+
+.change {
+    font-weight: 800;
+    font-size: 0.9rem;
+
+    padding: 8px 12px;
+    border-radius: 10px;
+
+    background: var(--accent-soft);
+    color: var(--accent);
+}
+
+.change.down {
+    background: var(--down-soft);
+    color: var(--down);
+}
+
+
+/* ===== Статистика курса ===== */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin: 22px 0 18px;
+}
+
+.stats div + div {
+    border-left: 1px solid var(--line);
+    padding-left: 16px;
+}
+
+.stats dt {
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+.stats dd {
+    font-size: 1.15rem;
+    font-weight: 800;
+    margin-top: 4px;
+}
+
+
+/* ===== Сам график ===== */
+
+#chart {
+    width: 100%;
+    height: 180px;
+    display: block;
+    overflow: visible;
+}
+
+
+/* ===== Дни недели ===== */
+
+.days {
+    display: flex;
+    justify-content: space-between;
+
+    font-size: 0.72rem;
+    color: var(--muted);
+    font-weight: 600;
+
+    margin-top: 10px;
+}
+
+
+/* ===== Примечание ===== */
+
+.note {
+    margin-top: 18px;
+    padding-top: 14px;
+
+    border-top: 1px solid var(--line);
+
+    font-size: 0.78rem;
+    color: var(--muted);
+}
+
+
+/* ===== Адаптация для планшетов ===== */
+
+@media (max-width: 900px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ===== Адаптация для телефонов ===== */
+
+@media (max-width: 520px) {
+    .row {
+        grid-template-columns: 1fr;
+    }
+
+    .converter > :not(.status) {
+        margin-inline: 18px;
+    }
+
+    .amount-box input,
+    .amount-box output {
+        font-size: 1.6rem;
+    }
+}
+
+
+/* ===== Настройки анимации ===== */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}

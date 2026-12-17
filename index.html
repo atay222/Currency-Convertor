@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Конвертер валют</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="image.pngreaal.webp">
+</head>
+<body>
+    <main class="page">
+
+        <header class="hero">
+           <h1>Узнай курс. Рассчитай. Сравни.</h1>
+<p>Конвертер валют с актуальными данными и графиком за неделю.</p>
+        </header>
+
+        <div class="layout">
+
+            <section class="card converter" aria-label="Конвертер">
+                <div class="status" id="status">Загрузка курсов…</div>
+
+                <label class="field-label" for="amount">Отдаёте</label>
+
+                <div class="row">
+                    <div class="amount-box">
+                        <input id="amount" type="number" min="0" step="any" value="1000" inputmode="decimal">
+                    </div>
+
+                    <div class="select-box">
+                        <img id="flagFrom" alt="" width="32" height="32">
+                        <select id="from" aria-label="Из валюты"></select>
+                    </div>
+                </div>
+
+                <div class="swap-line">
+                    <button id="swap" class="swap" type="button" aria-label="Поменять валюты">⇄</button>
+                </div>
+
+                <span class="field-label">Получаете</span>
+
+                <div class="row">
+                    <div class="amount-box result">
+                        <output id="result">—</output>
+                    </div>
+
+                    <div class="select-box">
+                        <img id="flagTo" alt="" width="32" height="32">
+                        <select id="to" aria-label="В валюту"></select>
+                    </div>
+                </div>
+
+                <div class="quick">
+                    <span>Быстро добавить</span>
+                    <div>
+                        <button type="button" data-add="10">+10</button>
+                        <button type="button" data-add="50">+50</button>
+                        <button type="button" data-add="100">+100</button>
+                        <button type="button" data-add="500">+500</button>
+                    </div>
+                </div>
+
+                <div class="rate-box">
+                    <div>
+                        <strong id="rateText">—</strong>
+                        <small id="updated"></small>
+                    </div>
+                    <span class="badge">Рыночный курс</span>
+                </div>
+            </section>
+
+            <aside class="card trend" aria-label="График">
+                <div class="trend-head">
+                    <div>
+                        <small>Динамика за 7 дней</small>
+                        <h2 id="pair">USD → EUR</h2>
+                    </div>
+                    <span class="change" id="change">—</span>
+                </div>
+
+                <dl class="stats">
+                    <div>
+                        <dt>Сейчас</dt>
+                        <dd id="sCur">—</dd>
+                    </div>
+                    <div>
+                        <dt>Максимум</dt>
+                        <dd id="sHigh">—</dd>
+                    </div>
+                    <div>
+                        <dt>Минимум</dt>
+                        <dd id="sLow">—</dd>
+                    </div>
+                </dl>
+
+                <svg id="chart" viewBox="0 0 400 180" preserveAspectRatio="none" role="img" aria-label="График курса"></svg>
+
+                <div class="days" id="days"></div>
+
+                <p class="note">
+                    Данные: open.er-api.com и frankfurter.dev.
+                    Не является торговой рекомендацией.
+                </p>
+            </aside>
+
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
